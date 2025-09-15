@@ -5,6 +5,7 @@ import { useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { Users } from "lucide-react";
 
 export default function AdminClientLayout({
   children,
@@ -54,12 +55,15 @@ export default function AdminClientLayout({
             <Image src="/images/gbne-logo.png" alt="Logo GBNE" fill className="object-contain" />
           </div>
           <h1 className="text-lg font-semibold text-gray-800">Panel Administrativo</h1>
+          <div className="border-l h-6 border-gray-300" />
+          {userName && (
+            <span className="flex items-center space-x-2 text-base font-bold text-gray-800">
+              <Users className="w-4 h-4" />
+              <span>Bienvenido, {userName}</span>
+            </span>
+          )}
         </div>
         <div className="flex items-center space-x-6">
-          {userName && <span className="text-sm text-gray-600">Bienvenido, {userName}</span>}
-          <Link href="/" className="text-sm text-gray-600 hover:text-gray-800">
-            ← Volver al sitio
-          </Link>
           <button
             onClick={handleLogout}
             className="text-sm font-medium text-red-600 hover:text-red-800 transition-colors"

@@ -34,10 +34,12 @@ export default function NoticiasTable({
       });
 
       if (res.ok) {
-        alert("Noticia eliminada con éxito.");
-        // En lugar de modificar el estado local, refrescamos los datos desde el servidor
-        // para mantener la consistencia de la paginación.
-        router.refresh();
+        // Actualización instantánea del estado en el cliente para una UX fluida.
+        setNoticias((prevNoticias) =>
+          prevNoticias.filter((noticia) => noticia.id !== id)
+        );
+        // Opcional: podrías usar una notificación no bloqueante (toast) aquí.
+        console.log("Noticia eliminada con éxito.");
       } else {
         const data = await res.json();
         alert(data.error || "Error al eliminar la noticia.");

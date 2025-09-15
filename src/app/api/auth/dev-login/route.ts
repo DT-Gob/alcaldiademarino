@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
     if (username === DEV_USERNAME && password === DEV_PASSWORD) {
       // Credenciales correctas, crear JWT
-      const token = await new SignJWT({ role: "developer" })
+      const token = await new SignJWT({ role: "developer", nombre: "Jesus Diaz" })
         .setProtectedHeader({ alg: "HS256" })
         .setSubject("dev-admin")
         .setIssuedAt()

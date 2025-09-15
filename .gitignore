@@ -19,3 +19,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.terabox.uploading.cfg
+
+# User-specific directories
+/.same/
+
+# Uploaded assets
+/public/imagenes-noticias/
