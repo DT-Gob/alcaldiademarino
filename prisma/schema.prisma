@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Noticia {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descripcion String
+  categoria   String
+  fecha       DateTime
+  autor       String
+  fotografo   String?
+  imagen_url  String?
+  destacada   Boolean  @default(false)
+  slug        String   @unique
+  contenido   String
+}
+
+model Usuario {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+  nombre   String
+  rol      String @default("admin")
+}
+
+model Album {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  lugar     String
+  fecha     DateTime
+  imagenes  ImagenGaleria[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ImagenGaleria {
+  id        Int      @id @default(autoincrement())
+  url       String
+  album     Album    @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  albumId   Int
+  createdAt DateTime @default(now())
+}
