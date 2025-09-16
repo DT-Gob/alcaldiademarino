@@ -4,8 +4,9 @@ import EditarNoticiaForm from "../../EditarNoticiaForm";
 
 export default async function EditarNotaPage({
   params,
-}: { params: { id: string } }) {
-  const id = Number(params.id);
+}: { params: Promise<{ id: string }> }) {
+  const { id: idString } = await params;
+  const id = Number(idString);
 
   if (isNaN(id)) {
     return (
