@@ -1,11 +1,11 @@
 
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { getAlbumById } from '@/lib/db';
 import { ArrowLeft, Calendar, MapPin } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import GalleryGrid from './GalleryGrid'; // Importar el nuevo componente de cliente
 
 type PageProps = {
   params: {
@@ -71,21 +71,9 @@ export default async function AlbumDetallePage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Grid de Imágenes */}
+        {/* Grid de Imágenes (usando el componente de cliente) */}
         {album.imagenes.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {album.imagenes.map((imagen) => (
-              <div key={imagen.id} className="group relative aspect-square w-full h-full overflow-hidden rounded-lg shadow-md">
-                <Image
-                  src={imagen.url}
-                  alt={`Foto del álbum ${album.titulo}`}
-                  fill
-                  className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-110"
-                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                />
-              </div>
-            ))}
-          </div>
+          <GalleryGrid imagenes={album.imagenes} />
         ) : (
           <div className="text-center py-16 border-2 border-dashed rounded-lg">
             <p className="text-gray-500">Este álbum aún no tiene imágenes.</p>

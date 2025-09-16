@@ -175,10 +175,11 @@ export default function CrearAlbumForm() {
             <div className="space-y-2">
               <Label htmlFor="imagenes">Imágenes</Label>
               <Input id="imagenes" name="imagenes" type="file" multiple required onChange={handleFileChange} disabled={isSubmitting}
+                accept="image/jpeg, image/png"
                 className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
               />
               <p className="text-xs text-gray-500">
-                Puede seleccionar múltiples imágenes (JPG, PNG, WebP). Tamaño máximo por archivo: 5MB.
+                Solo se permiten imágenes JPG o PNG. Tamaño máximo por archivo: 5MB.
               </p>
             </div>
 

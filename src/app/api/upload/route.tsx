@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { writeFile } from "fs/promises";
 import { join } from "path";
 import { nanoid } from "nanoid";
+import sharp from "sharp";
 
 export async function POST(request: Request) {
   try {
@@ -13,19 +14,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Archivo requerido" }, { status: 400 });
     }
 
-    // Validar tipo de archivo
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
+    // 1. Validar tipo de archivo (solo JPG y PNG)
+    const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
     if (!allowedTypes.includes(file.type)) {
       return NextResponse.json(
         {
-          error:
-            "Tipo de archivo no permitido. Solo se permiten imágenes JPG, PNG o WebP",
+          error: "Tipo de archivo no permitido. Solo se permiten imágenes JPG o PNG.",
         },
         { status: 400 },
       );
     }
 
-    // Validar tamaño (máximo 5MB)
+    // 2. Validar tamaño (máximo 5MB)
     if (file.size > 5 * 1024 * 1024) {
       return NextResponse.json(
         { error: "El archivo debe ser menor a 5MB" },
@@ -33,11 +33,16 @@ export async function POST(request: Request) {
       );
     }
 
-    // Guardar archivo
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
+    const buffer = Buffer.from(await file.arrayBuffer());
 
-    const filename = `${nanoid()}-${Date.now()}.${file.type.split("/")[1]}`;
+    // 3. Optimizar imagen con Sharp
+    const optimizedBuffer = await sharp(buffer)
+      .resize(1920, 1080, { fit: 'inside', withoutEnlargement: true })
+      .toFormat('jpeg', { quality: 80 })
+      .toBuffer();
+
+    // 4. Guardar archivo optimizado
+    const filename = `${nanoid()}-${Date.now()}.jpeg`;
     const filepath = join(
       process.cwd(),
       "public",
@@ -45,14 +50,15 @@ export async function POST(request: Request) {
       filename,
     );
 
-    await writeFile(filepath, buffer);
+    await writeFile(filepath, optimizedBuffer);
 
     const url = `/imagenes-noticias/${filename}`;
     return NextResponse.json({ url });
+    
   } catch (error) {
     console.error("Error al subir imagen:", error);
     return NextResponse.json(
-      { error: "Error al subir imagen" },
+      { error: "Error al procesar la imagen" },
       { status: 500 },
     );
   }
