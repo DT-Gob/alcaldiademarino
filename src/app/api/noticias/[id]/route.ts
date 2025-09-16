@@ -58,26 +58,28 @@ export async function DELETE(
       );
     }
 
-    // 2. Eliminar la noticia de la base de datos
-    await deleteNoticia(id);
-
-    // 3. Si hay una URL de imagen, eliminar el archivo físico
+    // 2. Si hay una URL de imagen, eliminar el archivo físico PRIMERO
     if (noticia.imagen_url) {
       try {
         const imagePath = join(process.cwd(), "public", noticia.imagen_url);
         await unlink(imagePath);
       } catch (fileError: any) {
-        // Si el archivo no existe, no es un error fatal. Solo lo registramos.
-        if (fileError.code === "ENOENT") {
-          console.warn(
-            `Archivo de imagen no encontrado, pero la noticia se eliminó de la BD: ${noticia.imagen_url}`,
-          );
-        } else {
+        if (fileError.code !== "ENOENT") {
           console.error("Error al eliminar el archivo de imagen:", fileError);
-          // No devolvemos un error al cliente, ya que la noticia sí se eliminó.
+          // Si no podemos borrar el archivo (y no es porque no existe), detenemos la operación
+          // para evitar dejar un registro de BD sin su archivo correspondiente.
+          return NextResponse.json(
+            { error: "Error al eliminar el archivo de imagen del servidor." },
+            { status: 500 },
+          );
         }
+        // Si el archivo no existe (ENOENT), simplemente lo registramos y continuamos.
+        console.warn(`Archivo de imagen no encontrado, se procederá a eliminar solo de la BD: ${noticia.imagen_url}`);
       }
     }
+
+    // 3. Eliminar la noticia de la base de datos
+    await deleteNoticia(id);
 
     return NextResponse.json(
       { message: "Noticia eliminada con éxito" },

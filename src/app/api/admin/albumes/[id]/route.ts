@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { verifyAuth } from "@/lib/auth";
 import { albumSchema } from "@/lib/validations/album";
 import { z } from "zod";
+import { unlink } from "fs/promises";
+import { join } from "path";
 
 // Obtener un álbum por ID
 export async function GET(
@@ -40,8 +42,37 @@ export async function DELETE(
       return NextResponse.json({ message: "No autorizado" }, { status: 401 });
     }
 
+    const albumId = parseInt(params.id, 10);
+
+    // 1. Obtener el álbum y sus imágenes antes de eliminar
+    const album = await db.album.findUnique({
+      where: { id: albumId },
+      include: { imagenes: true },
+    });
+
+    if (!album) {
+      return NextResponse.json({ message: "Álbum no encontrado" }, { status: 404 });
+    }
+
+    // 2. Eliminar los archivos de imagen del servidor
+    if (album.imagenes && album.imagenes.length > 0) {
+      const deletePromises = album.imagenes.map(async (imagen) => {
+        try {
+          const imagePath = join(process.cwd(), "public", imagen.url);
+          await unlink(imagePath);
+        } catch (fileError: any) {
+          if (fileError.code !== "ENOENT") { // No es un error si el archivo no existe
+            console.error(`Error al eliminar el archivo ${imagen.url}:`, fileError);
+            // Opcional: decidir si fallar la operación completa si un archivo no se puede borrar
+          }
+        }
+      });
+      await Promise.all(deletePromises);
+    }
+
+    // 3. Eliminar el álbum de la base de datos (las imágenes se borran en cascada)
     await db.album.delete({
-      where: { id: parseInt(params.id, 10) },
+      where: { id: albumId },
     });
 
     return new NextResponse(null, { status: 204 });

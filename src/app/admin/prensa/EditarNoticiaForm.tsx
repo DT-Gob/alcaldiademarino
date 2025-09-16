@@ -162,8 +162,8 @@ export default function EditarNoticiaForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label>Redacción</Label>
-                <p className="flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm text-muted-foreground">
+                <Label htmlFor="autor">Redacción</Label>
+                <p id="autor" className="flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm text-muted-foreground">
                   {noticia.autor.nombre}
                 </p>
               </div>
@@ -182,6 +182,7 @@ export default function EditarNoticiaForm({
               <Label htmlFor="imagen">Imagen de Portada</Label>
               <Input
                 type="file"
+                id="imagen"
                 accept="image/*"
                 onChange={handleImageUpload}
                 disabled={uploading}

@@ -2,14 +2,17 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import type { Noticia } from '@prisma/client';
+import type { Noticia, Usuario } from '@prisma/client';
 import NewsCard from '@/components/ui/NewsCard';
 import { getCardAttributes } from '@/lib/utils';
+
+// Definir un tipo que incluya la relación con el autor
+type NoticiaConAutor = Noticia & { autor: Usuario };
 
 function SearchResults() {
   const searchParams = useSearchParams();
   const query = searchParams.get('q');
-  const [noticias, setNoticias] = useState<Noticia[]>([]);
+  const [noticias, setNoticias] = useState<NoticiaConAutor[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -70,7 +73,7 @@ function SearchResults() {
                     month: "long",
                     day: "numeric",
                   })}
-                  author={`${noticia.autor} | Fotógrafo: ${noticia.fotografo}`}
+                  author={`${noticia.autor.nombre} | Fotógrafo: ${noticia.fotografo}`}
                   icon={<IconComponent className="w-16 h-16" />}
                   gradient={gradient}
                   imageUrl={noticia.imagen_url}
