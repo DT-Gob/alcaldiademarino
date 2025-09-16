@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     }
 
     // 3. Crear el token JWT
-    const token = await new SignJWT({ userId: user.id, role: user.rol, nombre: user.nombre })
+    const token = await new SignJWT({ id: user.id, username: user.nombre, role: user.rol })
       .setProtectedHeader({ alg: "HS256" })
       .setSubject(user.email)
       .setIssuedAt()

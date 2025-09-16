@@ -131,10 +131,7 @@ export default function DevPanelPage() {
     }
   };
 
-  const handleLogout = () => {
-    document.cookie = "dev-auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-    router.push("/dev-panel/login");
-  };
+  
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 sm:p-8">
@@ -144,7 +141,9 @@ export default function DevPanelPage() {
             <h1 className="text-3xl font-bold text-gray-800">Panel de Desarrollador</h1>
             <p className="text-gray-500">Gestión de usuarios del sistema</p>
           </div>
-          <Button onClick={handleLogout} variant="destructive">Cerrar Sesión</Button>
+          <Button asChild variant="destructive">
+            <a href="/api/auth/dev-logout">Cerrar Sesión</a>
+          </Button>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

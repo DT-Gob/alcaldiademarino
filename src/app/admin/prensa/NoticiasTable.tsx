@@ -5,22 +5,22 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import type { Noticia } from "@prisma/client";
+import type { Noticia, Usuario } from "@prisma/client";
 
-// Creamos un tipo para la noticia serializada que llega al cliente
-type NoticiaSerializable = Omit<Noticia, "fecha"> & {
+// Tipo para la noticia que llega al cliente, con el autor anidado
+type NoticiaConAutor = Omit<Noticia, "fecha" | "autorId"> & {
   fecha: string;
+  autor: Usuario;
 };
 
 interface NoticiasTableProps {
-  noticias: NoticiaSerializable[];
+  noticias: NoticiaConAutor[];
 }
 
 export default function NoticiasTable({
   noticias: initialNoticias,
 }: NoticiasTableProps) {
-  const [noticias, setNoticias] =
-    useState<NoticiaSerializable[]>(initialNoticias);
+  const [noticias, setNoticias] = useState<NoticiaConAutor[]>(initialNoticias);
   const router = useRouter();
 
   const handleDelete = async (id: number) => {
@@ -36,7 +36,7 @@ export default function NoticiasTable({
       if (res.ok) {
         // Actualización instantánea del estado en el cliente para una UX fluida.
         setNoticias((prevNoticias) =>
-          prevNoticias.filter((noticia) => noticia.id !== id)
+          prevNoticias.filter((noticia) => noticia.id !== id),
         );
         // Opcional: podrías usar una notificación no bloqueante (toast) aquí.
         console.log("Noticia eliminada con éxito.");
@@ -59,6 +59,9 @@ export default function NoticiasTable({
               Título
             </th>
             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              Redacción
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
               Categoría
             </th>
             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
@@ -74,12 +77,14 @@ export default function NoticiasTable({
             noticias.map((noticia) => (
               <tr key={noticia.id} className="hover:bg-gray-50">
                 <td className="px-6 py-4 font-medium">{noticia.titulo}</td>
+                <td className="px-6 py-4">{noticia.autor.nombre}</td>
                 <td className="px-6 py-4">{noticia.categoria}</td>
                 <td className="px-6 py-4">
                   {new Date(noticia.fecha).toLocaleDateString("es-VE", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
+                    timeZone: "America/Caracas", // Forzar zona horaria de Venezuela
                   })}
                 </td>
                 <td className="px-6 py-4">
@@ -102,7 +107,7 @@ export default function NoticiasTable({
             ))
           ) : (
             <tr>
-              <td colSpan={4} className="text-center py-8">
+              <td colSpan={5} className="text-center py-8">
                 No hay noticias para mostrar.
               </td>
             </tr>

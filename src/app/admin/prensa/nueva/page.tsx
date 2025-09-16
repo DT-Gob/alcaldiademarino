@@ -152,15 +152,7 @@ export default function NuevaNota() {
                 <Label htmlFor="fecha">Fecha</Label>
                 <Input id="fecha" name="fecha" type="date" required />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="autor">Autor</Label>
-                <Input
-                  id="autor"
-                  name="autor"
-                  placeholder="Nombre del periodista o redactor"
-                  required
-                />
-              </div>
+              
             </div>
 
             <div className="space-y-2">

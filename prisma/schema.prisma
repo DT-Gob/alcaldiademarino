@@ -13,20 +13,22 @@ model Noticia {
   descripcion String
   categoria   String
   fecha       DateTime
-  autor       String
   fotografo   String?
   imagen_url  String?
   destacada   Boolean  @default(false)
   slug        String   @unique
   contenido   String
+  autorId     Int
+  autor       Usuario  @relation(fields: [autorId], references: [id])
 }
 
 model Usuario {
-  id       Int    @id @default(autoincrement())
-  email    String @unique
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
   password String
   nombre   String
-  rol      String @default("admin")
+  rol      String    @default("admin")
+  noticias Noticia[]
 }
 
 model Album {

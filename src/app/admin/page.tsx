@@ -42,7 +42,7 @@ export default function AdminLogin() {
 
       if (res.ok) {
         localStorage.setItem("gbne-admin", "true");
-        router.push("/admin/prensa");
+        window.location.href = "/admin/prensa";
       } else {
         const data = await res.json();
         setError(data.error || "Credenciales incorrectas");

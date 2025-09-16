@@ -22,7 +22,7 @@ export default function AdminClientLayout({
     } catch (error) {
       console.error("Error al intentar cerrar la sesión:", error);
     } finally {
-      router.push("/admin");
+      window.location.href = "/admin";
     }
   }, [router]);
 

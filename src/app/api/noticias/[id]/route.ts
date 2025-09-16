@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { deleteNoticia, getNoticiaById, updateNoticia } from "@/lib/db";
 import { noticiaSchema } from "@/lib/validations/noticia";
 import type { Noticia } from "@prisma/client";
+import { join } from "path";
+import { unlink } from "fs/promises";
 
 // GET handler to fetch a single noticia by ID
 export async function GET(
@@ -47,13 +49,34 @@ export async function DELETE(
       );
     }
 
-    const noticiaEliminada = await deleteNoticia(id);
-
-    if (!noticiaEliminada) {
+    // 1. Obtener la noticia para saber la URL de la imagen
+    const noticia = await getNoticiaById(id);
+    if (!noticia) {
       return NextResponse.json(
         { error: "Noticia no encontrada" },
         { status: 404 },
       );
+    }
+
+    // 2. Eliminar la noticia de la base de datos
+    await deleteNoticia(id);
+
+    // 3. Si hay una URL de imagen, eliminar el archivo físico
+    if (noticia.imagen_url) {
+      try {
+        const imagePath = join(process.cwd(), "public", noticia.imagen_url);
+        await unlink(imagePath);
+      } catch (fileError: any) {
+        // Si el archivo no existe, no es un error fatal. Solo lo registramos.
+        if (fileError.code === "ENOENT") {
+          console.warn(
+            `Archivo de imagen no encontrado, pero la noticia se eliminó de la BD: ${noticia.imagen_url}`,
+          );
+        } else {
+          console.error("Error al eliminar el archivo de imagen:", fileError);
+          // No devolvemos un error al cliente, ya que la noticia sí se eliminó.
+        }
+      }
     }
 
     return NextResponse.json(
@@ -101,7 +124,10 @@ export async function PUT(
     };
 
     if (fecha) {
-      updateData.fecha = new Date(fecha);
+      // Ajustar la fecha al mediodía para evitar problemas de zona horaria
+      const fechaAjustada = new Date(fecha);
+      fechaAjustada.setUTCHours(12);
+      updateData.fecha = fechaAjustada;
     }
 
     // El slug no debe cambiar en una edición para mantener la URL estable

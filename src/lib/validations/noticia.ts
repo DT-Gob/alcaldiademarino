@@ -14,16 +14,14 @@ export const noticiaSchema = z.object({
     "Educación",
     "Economía",
     "Programas Sociales",
+    "Comuna y Poder Popular",
     "Turismo",
     "Seguridad",
   ]),
 
   fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Formato de fecha inválido"),
 
-  autor: z
-    .string()
-    .min(3, "El autor debe tener al menos 3 caracteres")
-    .max(100, "El autor no puede exceder 100 caracteres"),
+  
 
   fotografo: z
     .string()

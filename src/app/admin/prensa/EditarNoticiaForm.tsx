@@ -1,7 +1,7 @@
 // src/app/admin/prensa/EditarNoticiaForm.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,16 +15,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import type { Noticia } from "@prisma/client";
+import type { Noticia, Usuario } from "@prisma/client";
 
-// Creamos un tipo para la noticia serializada que llega al cliente
-type NoticiaSerializable = Omit<Noticia, "fecha"> & {
+// Tipo para la noticia que llega al cliente, con el autor anidado
+type NoticiaConAutor = Omit<Noticia, "fecha"> & {
   fecha: string;
+  autor: Usuario;
 };
 
 export default function EditarNoticiaForm({
   noticia,
-}: { noticia: NoticiaSerializable }) {
+}: { noticia: NoticiaConAutor }) {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [previewImage, setPreviewImage] = useState<string | null>(
@@ -144,7 +145,6 @@ export default function EditarNoticiaForm({
                   <option value="Programas Sociales">Programas Sociales</option>
                   <option value="Comuna y Poder Popular">Comuna y Poder Popular</option>
                   <option value="Turismo">Turismo</option>
-                  <option value="Técnologia">Técnologia</option>
                   <option value="Seguridad">Seguridad</option>
                 </select>
               </div>
@@ -162,13 +162,10 @@ export default function EditarNoticiaForm({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="autor">Autor</Label>
-                <Input
-                  id="autor"
-                  name="autor"
-                  defaultValue={noticia.autor}
-                  required
-                />
+                <Label>Redacción</Label>
+                <p className="flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm text-muted-foreground">
+                  {noticia.autor.nombre}
+                </p>
               </div>
             </div>
 

@@ -1,6 +1,5 @@
 // src/lib/db.ts
-import { PrismaClient } from "@prisma/client";
-import { Noticia } from "@prisma/client";
+import { PrismaClient, Prisma } from "@prisma/client";
 
 // Evita múltiples instancias de PrismaClient en desarrollo
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
@@ -27,6 +26,9 @@ export async function getNoticias(page = 1, limit = 9) {
     const noticias = await prisma.noticia.findMany({
       orderBy: {
         fecha: "desc",
+      },
+      include: {
+        autor: true,
       },
       take: limit,
       skip: offset,
@@ -62,6 +64,9 @@ export async function getAdminNoticias(query?: string) {
       orderBy: {
         fecha: "desc",
       },
+      include: {
+        autor: true,
+      },
       take: 10,
     });
     return noticias;
@@ -71,7 +76,7 @@ export async function getAdminNoticias(query?: string) {
   }
 }
 
-export async function createNoticia(data: Omit<Noticia, "id">) {
+export async function createNoticia(data: Prisma.NoticiaCreateInput) {
   try {
     const newNoticia = await prisma.noticia.create({
       data,
@@ -87,6 +92,9 @@ export async function getNoticiaBySlug(slug: string) {
   try {
     const noticia = await prisma.noticia.findUnique({
       where: { slug },
+      include: {
+        autor: true,
+      },
     });
     return noticia;
   } catch (error) {
@@ -99,6 +107,9 @@ export async function getNoticiaById(id: number) {
   try {
     const noticia = await prisma.noticia.findUnique({
       where: { id },
+      include: {
+        autor: true,
+      },
     });
     return noticia;
   } catch (error) {
@@ -121,7 +132,7 @@ export async function deleteNoticia(id: number) {
 
 export async function updateNoticia(
   id: number,
-  data: Partial<Omit<Noticia, "id">>,
+  data: Prisma.NoticiaUpdateInput,
 ) {
   try {
     const updatedNoticia = await prisma.noticia.update({
@@ -147,6 +158,34 @@ export async function getUserByEmail(email: string) {
   }
 }
 
+// Para la sección de noticias relacionadas
+export async function getNoticiasRelacionadas(
+  categoria: string,
+  currentNoticiaId: number,
+) {
+  try {
+    const noticias = await prisma.noticia.findMany({
+      where: {
+        categoria: categoria,
+        id: {
+          not: currentNoticiaId, // Excluir la noticia actual
+        },
+      },
+      orderBy: {
+        fecha: "desc",
+      },
+      include: {
+        autor: true,
+      },
+      take: 3, // Traer 3 noticias relacionadas
+    });
+    return noticias;
+  } catch (error) {
+    console.error("❌ Error al obtener noticias relacionadas:", error);
+    return [];
+  }
+}
+
 export async function searchNoticias(query: string) {
   try {
     const noticias = await prisma.noticia.findMany({
@@ -169,10 +208,32 @@ export async function searchNoticias(query: string) {
       orderBy: {
         fecha: "desc",
       },
+      include: {
+        autor: true,
+      },
     });
     return noticias;
   } catch (error) {
     console.error("❌ Error al buscar noticias:", error);
     return [];
+  }
+}
+
+export async function getAlbumById(id: number) {
+  try {
+    const album = await prisma.album.findUnique({
+      where: { id },
+      include: {
+        imagenes: {
+          orderBy: {
+            createdAt: 'asc',
+          },
+        },
+      },
+    });
+    return album;
+  } catch (error) {
+    console.error(`❌ Error al obtener el álbum con id ${id}:`, error);
+    return null;
   }
 }

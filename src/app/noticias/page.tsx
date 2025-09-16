@@ -65,6 +65,7 @@ export default async function NoticiasPage({
                     year: "numeric",
                     month: "long",
                     day: "numeric",
+                    timeZone: "America/Caracas", // Forzar zona horaria de Venezuela
                   })}
                   author={`${noticia.autor} | Fotógrafo: ${noticia.fotografo}`}
                   icon={<IconComponent className="w-16 h-16" />}

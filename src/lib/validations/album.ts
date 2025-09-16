@@ -9,7 +9,7 @@ export const albumSchema = z.object({
   imagenes: z
     .array(
       z.object({
-        url: z.string().url("La URL de la imagen no es válida"),
+        url: z.string().min(1, "La URL de la imagen no puede estar vacía"),
       }),
     )
     .min(1, "Debe subir al menos una imagen"),

@@ -3,17 +3,25 @@ import { FileText, Calendar, Users, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getNoticias } from "@/lib/db";
-import type { Noticia } from "@prisma/client";
+import type { Noticia, Usuario } from "@prisma/client";
+
+// Define a more specific type for the news object with the author included
+type NoticiaConAutor = Noticia & {
+  autor: Usuario;
+};
 
 export default async function NewsSection() {
-  let noticias: Noticia[] = [];
+  let noticias: NoticiaConAutor[] = [];
   try {
-    noticias = await getNoticias();
-    if (!Array.isArray(noticias)) {
+    // getNoticias now returns NoticiaConAutor[] because of the include
+    const fetchedNoticias = await getNoticias();
+    if (!Array.isArray(fetchedNoticias)) {
       noticias = [];
-      console.error("getNoticias no devolvió un array:", noticias);
+      console.error("getNoticias no devolvió un array:", fetchedNoticias);
+    } else {
+      // Cast to the correct type and slice
+      noticias = (fetchedNoticias as NoticiaConAutor[]).slice(0, 9);
     }
-    noticias = noticias.slice(0, 6); // Solo las 6 más recientes
   } catch (error) {
     console.error("Error al obtener noticias para el home:", error);
     noticias = [];
@@ -62,7 +70,7 @@ export default async function NewsSection() {
       {/* Container for the cards */}
       <div className="container mx-auto px-4 mt-12">
         <div className="grid md:grid-cols-3 gap-8">
-          {noticias.map((noticia: Noticia) => {
+          {noticias.map((noticia) => {
             const { icon, gradient } = getCardAttributes(
               noticia.categoria,
               noticia.destacada,
@@ -80,7 +88,7 @@ export default async function NewsSection() {
                   month: "long",
                   day: "numeric",
                 })}
-                author={`${noticia.autor}${noticia.fotografo ? ` | Fotógrafo: ${noticia.fotografo}` : ""}`}
+                author={`${noticia.autor.nombre}${noticia.fotografo ? ` | Fotógrafo: ${noticia.fotografo}` : ""}`}
                 icon={icon}
                 gradient={gradient}
                 imageUrl={noticia.imagen_url}

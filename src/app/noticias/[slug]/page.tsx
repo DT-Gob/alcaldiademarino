@@ -1,11 +1,12 @@
 // src/app/noticias/[slug]/page.tsx
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getNoticiaBySlug, getNoticias } from "@/lib/db";
+import { getNoticiaBySlug, getNoticias, getNoticiasRelacionadas } from "@/lib/db";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
+import NoticiasRelacionadas from "@/app/components/noticias/NoticiasRelacionadas";
 
 type Props = {
   params: { slug: string };
@@ -45,6 +46,12 @@ export default async function NoticiaDetalle({ params }: Props) {
     notFound(); // Muestra la página 404
   }
 
+  // Obtener las 4 noticias más recientes para encontrar 3 distintas a la actual
+  const allRecentNews = await getNoticias(1, 4);
+  const noticiasRecientes = allRecentNews
+    .filter((item) => item.id !== noticia.id) // Excluir la noticia actual
+    .slice(0, 3); // Asegurarse de que solo se muestren 3
+
   return (
     <div className="min-h-screen bg-gray-50">
       <article className="container mx-auto px-4 py-12 max-w-4xl">
@@ -64,10 +71,10 @@ export default async function NoticiaDetalle({ params }: Props) {
           </h1>
           <p className="text-gray-600 mb-2">
             <strong>Fecha:</strong>{" "}
-            {new Date(noticia.fecha).toLocaleDateString("es-VE")}
+            {new Date(noticia.fecha).toLocaleDateString("es-VE", { timeZone: "America/Caracas" })}
           </p>
           <p className="text-gray-600">
-            <strong>Autor:</strong> {noticia.autor} |{" "}
+            <strong>Redacción:</strong> {noticia.autor.nombre} |{" "}
             <strong>Fotógrafo:</strong> {noticia.fotografo}
           </p>
         </header>
@@ -88,10 +95,12 @@ export default async function NoticiaDetalle({ params }: Props) {
           <p className="text-xl text-gray-700 mb-6 italic">
             {noticia.descripcion}
           </p>
-          <div className="whitespace-pre-line text-gray-800">
+          <div className="whitespace-pre-line text-gray-800 text-justify">
             {noticia.contenido}
           </div>
         </div>
+
+        <NoticiasRelacionadas noticias={noticiasRecientes} />
       </article>
     </div>
   );

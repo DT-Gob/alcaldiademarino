@@ -2,10 +2,24 @@
 import { NextResponse } from "next/server";
 import { createNoticia, getNoticias } from "@/lib/db";
 import { noticiaSchema } from "@/lib/validations/noticia";
-import type { Noticia } from "@prisma/client";
+import { verifyAuth } from "@/lib/auth";
+import type { Prisma } from "@prisma/client";
 
 export async function POST(request: Request) {
   try {
+    const session = await verifyAuth();
+    if (!session) {
+      return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+    }
+
+    const userId = parseInt(session.id, 10);
+    if (isNaN(userId)) {
+      return NextResponse.json(
+        { error: "ID de usuario inválido en el token" },
+        { status: 400 },
+      );
+    }
+
     const json = await request.json();
     const parsed = noticiaSchema.safeParse(json);
 
@@ -16,10 +30,13 @@ export async function POST(request: Request) {
       );
     }
 
-    // Convertir fecha a objeto Date para Prisma
+    // Convertir fecha a objeto Date y ajustarla al mediodía para evitar problemas de zona horaria
+    const fechaAjustada = new Date(parsed.data.fecha);
+    fechaAjustada.setUTCHours(12);
+
     const parsedData = {
       ...parsed.data,
-      fecha: new Date(parsed.data.fecha),
+      fecha: fechaAjustada,
     };
 
     // Generar slug si no se proporciona
@@ -34,14 +51,21 @@ export async function POST(request: Request) {
         .replace(/-+/g, "-") // Reemplazar múltiples guiones por uno solo
         .replace(/^-+|-+$/g, ""); // Quitar guiones al inicio y al final
 
-    const dataToCreate: Omit<Noticia, "id"> = {
-      ...parsedData,
-      slug: slug,
+    const dataToCreate: Prisma.NoticiaCreateInput = {
+      titulo: parsedData.titulo,
+      descripcion: parsedData.descripcion,
+      categoria: parsedData.categoria,
+      fecha: parsedData.fecha,
+      contenido: parsedData.contenido || "",
+      destacada: parsedData.destacada || false,
+      fotografo: parsedData.fotografo ?? null,
       imagen_url: parsedData.imagen_url || null,
-      fotografo: parsedData.fotografo ?? null, // Asegura que sea null si es undefined
-      contenido: parsedData.contenido || '', // Provee un valor por defecto
-      destacada: parsedData.destacada || false, // Provee un valor por defecto
-      autor: parsedData.autor || 'Prensa GBNE', // Provee un valor por defecto
+      slug: slug,
+      autor: {
+        connect: {
+          id: userId,
+        },
+      },
     };
 
     const noticia = await createNoticia(dataToCreate);

@@ -10,11 +10,7 @@ import NoticiasTable from "./NoticiasTable";
 // Forzar renderizado dinámico para que los searchParams se apliquen en cada visita
 export const dynamic = "force-dynamic";
 
-interface PanelPrensaProps {
-  searchParams: { [key: string]: string | string[] | undefined };
-}
-
-export default async function PanelPrensa({ searchParams }: PanelPrensaProps) {
+export default async function PanelPrensa({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
   const query =
     typeof searchParams.query === "string" ? searchParams.query : undefined;
 
