@@ -100,7 +100,7 @@ export default function ServiciosPage() {
             Servicios Gubernamentales
           </h1>
           <p className="text-xl text-green-100 max-w-3xl mx-auto">
-            La Gobernación de Nueva Esparta pone a su disposición servicios
+            La Alcaldía de Mariño pone a su disposición servicios
             eficientes y transparentes para todos los ciudadanos neoespartanos
           </p>
         </div>

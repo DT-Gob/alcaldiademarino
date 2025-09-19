@@ -48,7 +48,7 @@ export default function Navigation() {
   }
 
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
+    <nav className="bg-institucional shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           
@@ -73,8 +73,8 @@ export default function Navigation() {
               <div className="flex-shrink-0">
                 <Link href="/">
                   <Image
-                    src="/images/gbne-logo.png"
-                    alt="GBNE Logo"
+                    src="/images/Logo_2.png"
+                    alt="Logo Alcaldia"
                     width={40}
                     height={40}
                     className="object-contain"
@@ -96,8 +96,8 @@ export default function Navigation() {
             {!isSearchOpen && (
               <Link href="/">
                 <Image
-                  src="/images/gbne-logo.png"
-                  alt="GBNE Logo"
+                  src="/images/Logo_2.png"
+                  alt="Logo Alcaldia"
                   width={35}
                   height={35}
                   className="object-contain"

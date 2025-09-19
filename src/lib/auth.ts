@@ -1,7 +1,9 @@
-import jwt from "jsonwebtoken";
+import * as jose from "jose";
 import { cookies } from "next/headers";
 
-const JWT_SECRET = process.env.JWT_SECRET || "your-default-secret";
+const JWT_SECRET = new TextEncoder().encode(
+  process.env.JWT_SECRET || "your-default-secret"
+);
 
 interface UserPayload {
   id: string;
@@ -23,8 +25,8 @@ export async function verifyAuth() {
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as UserPayload;
-    return decoded;
+    const { payload } = await jose.jwtVerify(token, JWT_SECRET);
+    return payload as unknown as UserPayload;
   } catch (error) {
     console.error("Error al verificar el token:", error);
     return null;

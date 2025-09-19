@@ -63,7 +63,7 @@ export default async function GaleriasPage() {
             Galeria de Actividades GBNE
           </h1>
           <p className="text-xl text-blue-100 max-w-3xl mx-auto">
-            Eventos y actividades del Gobierno Bolivariano de Nueva Esparta gracias a la gestión de la Gobernadora Marisel Velasquez.
+            Eventos y actividades de la Alcaldía de Mariño gracias a la gestión del Alcalde Eneas Gonzalez.
           </p>
         </div>
       </div>

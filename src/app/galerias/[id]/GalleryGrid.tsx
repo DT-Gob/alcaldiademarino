@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -27,13 +26,13 @@ export default function GalleryGrid({ imagenes }: GalleryGridProps) {
     setIsSlideshowOpen(false);
   };
 
-  const goToNext = () => {
+  const goToNext = useCallback(() => {
     setSelectedImageIndex((prevIndex) => (prevIndex + 1) % imagenes.length);
-  };
+  }, [imagenes.length]);
 
-  const goToPrevious = () => {
+  const goToPrevious = useCallback(() => {
     setSelectedImageIndex((prevIndex) => (prevIndex - 1 + imagenes.length) % imagenes.length);
-  };
+  }, [imagenes.length]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -47,7 +46,7 @@ export default function GalleryGrid({ imagenes }: GalleryGridProps) {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isSlideshowOpen]);
+  }, [isSlideshowOpen, goToNext, goToPrevious]);
 
   return (
     <div>

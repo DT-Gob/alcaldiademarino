@@ -48,3 +48,14 @@ model ImagenGaleria {
   albumId   Int
   createdAt DateTime @default(now())
 }
+
+model Evento {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descripcion String
+  lugar       String
+  fecha       DateTime
+  hora        String   // Formato "HH:mm AM/PM"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

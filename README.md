@@ -1,69 +1,106 @@
-# 🌐 Gobernación Bolivariana de Nueva Esparta
+# 🌐 Portal Oficial de la Alcaldía del Municipio Mariño
 
-Página web oficial de la Gobernación del Estado Bolivariano de Nueva Esparta.
-
----
-
-## 🚀 Estado del Proyecto
-
-El proyecto se encuentra actualmente en **desarrollo activo**.
+Este repositorio contiene el código fuente del portal web oficial de la Alcaldía del Municipio Mariño, una plataforma digital moderna, accesible y eficiente para servir a los ciudadanos.
 
 ---
 
-## 🛠️ Empezando
+## ✨ Visión General
 
-Sigue estas instrucciones para tener una copia del proyecto corriendo en tu máquina local para propósitos de desarrollo y pruebas.
+El proyecto `alcaldia_marino_web` está construido con un stack de tecnologías de punta, enfocado en el rendimiento, la seguridad y la mantenibilidad. La arquitectura está diseñada para ofrecer una experiencia de usuario de alta calidad en el sitio público, junto con un panel de administración robusto y seguro para la gestión de contenido.
 
-### Pre-requisitos
+- **Sitio Público Estático:** Generado con `output: 'export'` de Next.js para un rendimiento y SEO óptimos.
+- **Panel de Administración Dinámico:** Protegido y servido a través de Route Handlers de Next.js.
+- **Calidad de Código Garantizada:** El código se valida con `TypeScript`, `ESLint` y `Biome` antes de cada commit.
 
-Necesitas tener instalado [Node.js](https://nodejs.org/) y un gestor de paquetes como [npm](https://www.npmjs.com/) o [bun](https://bun.sh/).
+---
 
-### Instalación
+## 🛠️ Stack Tecnológico Principal
 
-1.  Clona el repositorio:
-    ```sh
-    git clone https://github.com/jdiazgob/gbne_web.git
+| Categoría         | Tecnología                                       |
+| ----------------- | ------------------------------------------------ |
+| **Framework**     | Next.js 15.5.2 (con App Router)                  |
+| **Lenguaje**      | TypeScript 5.9.2                                 |
+| **Entorno**       | Bun                                              |
+| **Base de Datos** | PostgreSQL                                       |
+| **ORM**           | Prisma 6.15.0                                    |
+| **UI**            | Tailwind CSS 3.4.17 + Componentes Shadcn/UI      |
+| **Calidad**       | ESLint, Biome, TypeScript (`--noEmit`)           |
+| **Autenticación** | JWT (con `jose`)                                 |
+| **Validación**    | Zod                                              |
+
+---
+
+## 🚀 Guía de Inicio Rápido
+
+Siga estos pasos para configurar el entorno de desarrollo local.
+
+### 1. Pre-requisitos
+
+- **Bun:** El entorno de ejecución de JavaScript. [Guía de instalación](https://bun.sh/docs/installation).
+- **PostgreSQL:** Una instancia de base de datos PostgreSQL corriendo localmente o en la red.
+
+### 2. Configuración del Entorno
+
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone https://github.com/alcaldia-marino/alcaldia-marino-web.git
+    cd alcaldia-marino-web
     ```
-2.  Instala las dependencias:
-    ```sh
-    npm install
-    # o
+
+2.  **Instalar dependencias:**
+    ```bash
     bun install
     ```
 
-### Ejecutando la Aplicación
+3.  **Configurar variables de entorno:**
+    Cree un archivo `.env.local` en la raíz del proyecto, copiando el ejemplo de `.env.example` (si existe) o usando la siguiente plantilla:
+    ```env
+    # URL de conexión a la base de datos PostgreSQL (proporcionada por su proveedor de BD)
+    DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
 
-Para iniciar el servidor de desarrollo, ejecuta:
+    # Secreto para firmar los JSON Web Tokens (JWT). Genere una cadena segura.
+    JWT_SECRET="su_secreto_super_seguro_aqui"
+    ```
 
-```sh
-npm run dev
-# o
+### 3. Base de Datos
+
+1.  **Aplicar migraciones:**
+    Este comando aplicará el esquema de la base de datos definido en `prisma/schema.prisma` a su instancia de PostgreSQL.
+    ```bash
+    npx prisma migrate dev
+    ```
+
+2.  **(Opcional) Poblar con datos de prueba:**
+    Para llenar la base de datos con datos iniciales, ejecute el script de seed:
+    ```bash
+    bun run seed
+    ```
+
+### 4. Ejecutar la Aplicación
+
+Inicie el servidor de desarrollo con Turbopack:
+```bash
 bun run dev
 ```
+El sitio estará disponible en [http://localhost:3000](http://localhost:3000).
 
-Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver el resultado.
+---
+
+## ⚙️ Comandos Esenciales
+
+- `bun run dev`: Inicia el servidor de desarrollo.
+- `bun run build`: Genera el build de producción (incluyendo el export estático).
+- `bun run lint`: **(Obligatorio antes de commit)** Ejecuta el chequeo de tipos de TypeScript y el linter de ESLint.
+- `bun run format`: Formatea todo el código del proyecto usando Biome.
 
 ---
 
 ## ☁️ Despliegue
 
-Este proyecto está configurado para ser desplegado en [Netlify](https://www.netlify.com/). Cada vez que se hace un push a la rama `main`, Netlify automáticamente desplegará los cambios.
+El proyecto está configurado para un despliegue continuo en **Netlify**. Cualquier push a la rama `main` iniciará un nuevo despliegue automático. La configuración se encuentra en el archivo `netlify.toml`.
 
 ---
 
-## 🏗️ Construido Con
+## 📖 Documentación Arquitectónica
 
-*   [Next.js](https://nextjs.org/) - El framework de React para producción.
-*   [React](https://reactjs.org/) - Una librería de JavaScript para construir interfaces de usuario.
-*   [TypeScript](https://www.typescriptlang.org/) - Un superconjunto de JavaScript que añade tipado estático.
-*   [Tailwind CSS](https://tailwindcss.com/) - Un framework de CSS "utility-first".
-*   [Prisma](https://www.prisma.io/) - Un ORM de Node.js y TypeScript de nueva generación.
-*   [PostgreSQL](https://www.postgresql.org/) - Un potente sistema de base de datos objeto-relacional de código abierto.
-
----
-
-## 👤 Desarrollador
-
-*   **jdiazgob** - [GitHub](https://github.com/jdiazgob)
-
----
+Para una guía detallada sobre la arquitectura, decisiones de diseño, estructura de carpetas y flujos de trabajo, consulte el **Mandato Arquitectónico** en el archivo [ONBOARDING.md](./ONBOARDING.md).

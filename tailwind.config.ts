@@ -49,7 +49,9 @@ export default {
           '3': 'hsl(var(--chart-3))',
           '4': 'hsl(var(--chart-4))',
           '5': 'hsl(var(--chart-5))'
-        }
+        },
+        institucional: '#B35521',
+        'accent-color': '#00AD99',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -61,6 +63,7 @@ export default {
         serif: ["var(--font-lora)", "serif"],
         kanit: ["var(--font-kanit)", "sans-serif"],
         gotham: ["var(--font-gotham)", "sans-serif"],
+        botuna: ["Hello Botuna", "sans-serif"],
       },
       container: {
         center: true,

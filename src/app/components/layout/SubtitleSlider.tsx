@@ -3,8 +3,8 @@ import React from 'react';
 
 const SubtitleSlider = () => {
   const texts = [
-    "Portal Oficial de la Gobernación del estado Bolivariano de Nueva Esparta",
-    "Gobernadora Marisel Velasquez"
+    "Portal Oficial de la Alcaldía del Municipio Mariño",
+    "Alcalde Eneas Gonzalez"
   ];
 
   const renderContent = () => (

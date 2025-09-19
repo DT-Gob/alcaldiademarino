@@ -63,17 +63,17 @@ export async function DELETE(
       try {
         const imagePath = join(process.cwd(), "public", noticia.imagen_url);
         await unlink(imagePath);
-      } catch (fileError: any) {
-        if (fileError.code !== "ENOENT") {
-          console.error("Error al eliminar el archivo de imagen:", fileError);
-          // Si no podemos borrar el archivo (y no es porque no existe), detenemos la operación
-          // para evitar dejar un registro de BD sin su archivo correspondiente.
-          return NextResponse.json(
-            { error: "Error al eliminar el archivo de imagen del servidor." },
-            { status: 500 },
-          );
+      } catch (fileError: unknown) {
+        if (fileError instanceof Error) {
+            const err = fileError as NodeJS.ErrnoException;
+            if (err.code !== 'ENOENT') {
+              console.error("Error al eliminar el archivo de imagen:", err);
+              return NextResponse.json(
+                { error: "Error al eliminar el archivo de imagen del servidor." },
+                { status: 500 },
+              );
+            }
         }
-        // Si el archivo no existe (ENOENT), simplemente lo registramos y continuamos.
         console.warn(`Archivo de imagen no encontrado, se procederá a eliminar solo de la BD: ${noticia.imagen_url}`);
       }
     }

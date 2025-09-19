@@ -60,10 +60,12 @@ export async function DELETE(
         try {
           const imagePath = join(process.cwd(), "public", imagen.url);
           await unlink(imagePath);
-        } catch (fileError: any) {
-          if (fileError.code !== "ENOENT") { // No es un error si el archivo no existe
-            console.error(`Error al eliminar el archivo ${imagen.url}:`, fileError);
-            // Opcional: decidir si fallar la operación completa si un archivo no se puede borrar
+        } catch (fileError: unknown) {
+          if (fileError instanceof Error) {
+            const err = fileError as NodeJS.ErrnoException;
+            if (err.code !== 'ENOENT') {
+              console.error(`Error al eliminar el archivo ${imagen.url}:`, err);
+            }
           }
         }
       });

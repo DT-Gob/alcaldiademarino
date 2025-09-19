@@ -36,7 +36,7 @@ const kanit = localFont({
 export const metadata: Metadata = {
   title: "Gobierno Bolivariano de Nueva Esparta - Portal Oficial",
   description:
-    "Portal Oficial de la Gobernación del estado Bolivariano de Nueva Esparta. Dirección del Poder Popular para la Tecnología de Comunicación e Informaciones GBNE.",
+    "Portal Oficial de la Alcaldía del Municipio Mariño. Gestión del Alcalde Eneas Gonzalez.",
 };
 
 // Layout principal

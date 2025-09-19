@@ -33,7 +33,7 @@ export default function PoderPopular() {
             Gobierno Bolivariano de Nueva Esparta
           </h1>
           <p className="text-slate-600 text-lg">
-            Portal Oficial de la Gobernación del estado Bolivariano de Nueva
+            Portal Oficial de la Alcaldía del Municipio Mariño
             Esparta
           </p>
         </div>

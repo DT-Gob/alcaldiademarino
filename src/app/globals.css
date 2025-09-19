@@ -5,6 +5,14 @@
 @tailwind utilities;
 
 @layer base {
+  @font-face {
+    font-family: 'Hello Botuna';
+    src: url('/fonts/Hello Botuna.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
@@ -72,6 +80,10 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-source-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-botuna;
   }
 
   .font-serif {

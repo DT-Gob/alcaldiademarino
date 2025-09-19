@@ -2,23 +2,28 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import AlbumesTable from "./AlbumesTable";
 import { Suspense } from "react";
+import { prisma as db } from "@/lib/db";
 
 // Revalidar los datos en cada visita para asegurar que la información esté fresca
 export const revalidate = 0;
 
 async function getAlbums() {
-  // NOTA: En el servidor, debemos usar la URL absoluta de la API.
-  // Asumimos que la app corre en localhost:3000 en desarrollo.
-  // En producción, esto debería ser una variable de entorno.
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-  const res = await fetch(`${baseUrl}/api/admin/albumes`, {
-    cache: "no-store", // Asegura que los datos se obtienen en cada request
-  });
-
-  if (!res.ok) {
-    throw new Error("Error al obtener los álbumes desde la API");
+  try {
+    const albums = await db.album.findMany({
+      orderBy: {
+        fecha: "desc",
+      },
+      include: {
+        _count: {
+          select: { imagenes: true },
+        },
+      },
+    });
+    return albums;
+  } catch (error) {
+    console.error("Error al obtener álbumes de la DB:", error);
+    throw new Error("No se pudieron cargar los álbumes.");
   }
-  return res.json();
 }
 
 export default async function PanelGaleria() {

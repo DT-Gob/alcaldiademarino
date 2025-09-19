@@ -3,7 +3,7 @@ import SubtitleSlider from "./components/layout/SubtitleSlider";
 import HeroSection from "./components/layout/HeroSection";
 import NewsSection from "./components/layout/NewsSection";
 import EventsSection from "./components/layout/EventsSection";
-import InstitutesSlider from "./components/layout/InstitutesSlider";
+
 import InfoBanner from "./components/layout/InfoBanner";
 
 export default function HomePage() {
@@ -20,7 +20,7 @@ export default function HomePage() {
       {/* Franja Azul con el Título Principal */}
       <div className="bg-gradient-to-r from-[#003780] to-[#0255A5] py-0 px-4 text-center">
         <h1 className="font-kanit-black uppercase text-white text-[clamp(1.125rem,1rem+2vw,2.25rem)]">
-          Gobierno Bolivariano de Nueva Esparta
+          Alcaldía del Municipio Mariño
         </h1>
       </div>
 
@@ -33,7 +33,7 @@ export default function HomePage() {
         <EventsSection />
       </div>
 
-      <InstitutesSlider />
+      
 
       <InfoBanner />
     </>

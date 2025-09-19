@@ -11,7 +11,7 @@ type Album = {
   id: number;
   titulo: string;
   lugar: string;
-  fecha: string;
+  fecha: Date;
   _count: {
     imagenes: number;
   };
@@ -94,11 +94,6 @@ export default function AlbumesTable({ initialAlbums }: AlbumesTableProps) {
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex space-x-2 justify-end">
-                    <Button variant="outline" size="sm" asChild>
-                      <Link href={`/admin/galeria/editar/${album.id}`}>
-                        Editar
-                      </Link>
-                    </Button>
                     <Button
                       variant="destructive"
                       size="sm"

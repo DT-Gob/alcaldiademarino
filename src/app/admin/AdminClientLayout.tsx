@@ -24,7 +24,7 @@ export default function AdminClientLayout({
     } finally {
       window.location.href = "/admin";
     }
-  }, [router]);
+  }, []);
 
   useEffect(() => {
     let inactivityTimer: NodeJS.Timeout;
@@ -81,6 +81,9 @@ export default function AdminClientLayout({
             </Link>
              <Link href="/admin/galeria" className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">
               🖼️ Panel de Galeria
+            </Link>
+            <Link href="/admin/eventos" className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">
+              🗓️ Panel de Eventos
             </Link>
           </nav>
         </aside>

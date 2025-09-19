@@ -142,10 +142,12 @@ export default function EditarNoticiaForm({
                   <option value="Salud">Salud</option>
                   <option value="Educación">Educación</option>
                   <option value="Economía">Economía</option>
-                  <option value="Programas Sociales">Programas Sociales</option>
                   <option value="Comuna y Poder Popular">Comuna y Poder Popular</option>
                   <option value="Turismo">Turismo</option>
                   <option value="Seguridad">Seguridad</option>
+                  <option value="Programas Sociales">Programas Sociales</option>
+                                    
+                  <option value="Politica">Politica</option>
                 </select>
               </div>
             </div>

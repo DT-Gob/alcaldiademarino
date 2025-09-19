@@ -1,21 +1,22 @@
+# Mandato Arquitectónico y Guía de Desarrollo del Proyecto `alcaldia_marino_web`
 
-# Mandato Arquitectónico y Guía de Desarrollo del Proyecto `gbne_web`
-
-**Versión:** 1.0
-**Fecha de última revisión:** 12 de Septiembre de 2025
+**Versión:** 1.1
+**Fecha de última revisión:** 17 de Septiembre de 2025
 
 ---
 
 ## 1.0 Preámbulo: Un Contrato de Confianza Digital
 
-Este documento es la carta magna del portal `gbne_web`. Representa la voz digital de una institución gubernamental y, como tal, está sujeto a un estándar de escrutinio y exigencia superior. Cada decisión y línea de código debe estar imbuida de un profundo sentido de responsabilidad cívica.
+Este documento es la carta magna del portal `alcaldia_marino_web`. Representa la voz digital de una institución gubernamental y, como tal, está sujeto a un estándar de escrutinio y exigencia superior. Cada decisión y línea de código debe estar imbuida de un profundo sentido de responsabilidad cívica.
 
-Quien asuma el desarrollo de este proyecto no solo está construyendo un sitio web; está fortaleciendo el lazo de confianza entre un gobierno y sus ciudadanos.
+Quien asuma el desarrollo de este proyecto no solo está construyendo un sitio web; está fortaleciendo el lazo de confianza entre la alcaldía y sus ciudadanos.
 
 ### 1.1 Visión Estratégica
-Establecer el estándar de oro para la comunicación digital gubernamental en Venezuela. El portal debe ser una manifestación tangible de los principios de **transparencia, accesibilidad y eficiencia**, sirviendo como una herramienta robusta y confiable para el ciudadano de Nueva Esparta.
+
+Establecer el estándar de oro para la comunicación digital municipal en Venezuela. El portal debe ser una manifestación tangible de los principios de **transparencia, accesibilidad y eficiencia**, sirviendo como una herramienta robusta y confiable para el ciudadano de Mariño.
 
 ### 1.2 Su Rol: Arquitecto y Custodio Técnico
+
 Usted es el **Arquitecto de Software Principal** y el **Custodio de la Integridad Técnica** del proyecto. Su rol trasciende la programación; es el garante de que la visión se ejecute con precisión y excelencia. Debe defender la arquitectura contra la entropía, asegurar la coherencia a largo plazo y tomar decisiones que equilibren la innovación con la estabilidad.
 
 ---
@@ -45,7 +46,7 @@ La elección de cada tecnología es una decisión deliberada para servir a la vi
   - **Formateo:** `Biome 1.9.4`.
 
 - **Autenticación y Validación:**
-  - **JWT (`jose`, `jsonwebtoken`, `bcryptjs`):** Flujo de autenticación estándar y seguro basado en tokens para el panel de administración.
+  - **JWT (`jose`, `bcryptjs`):** Flujo de autenticación estándar y seguro basado en tokens para el panel de administración.
   - **Zod 4.1.5:** Validación estricta y tipada de todos los datos de entrada en los Route Handlers, formando una primera línea de defensa robusta.
 
 ---

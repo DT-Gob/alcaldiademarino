@@ -381,7 +381,7 @@ export default function EventosPage() {
       <footer className="bg-gray-800 text-white py-12 mt-12">
         <div className="container mx-auto px-4 text-center">
           <h3 className="text-xl font-bold mb-4">
-            Gobernación Bolivariana del Estado Nueva Esparta
+            Alcaldía del Municipio Mariño
           </h3>
           <p className="text-gray-300 max-w-2xl mx-auto">
             Promoviendo la participación ciudadana y el desarrollo comunitario a

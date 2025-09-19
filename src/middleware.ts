@@ -5,7 +5,7 @@ import * as jose from "jose";
 
 // Se usa el mismo secreto para ambos tokens, pero con diferente contenido y nombre de cookie.
 const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "your-fallback-secret-for-dev-panel",
+  process.env.JWT_SECRET || "your-fallback-secret-for-press-panel",
 );
 
 // --- Verificador de Token para Admin (Prensa) ---

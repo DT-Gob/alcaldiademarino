@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import NoticiasRelacionadas from "@/app/components/noticias/NoticiasRelacionadas";
+import SocialShareButtons from "@/app/components/ui/SocialShareButtons";
 
 type Props = {
   params: { slug: string };
@@ -78,6 +79,8 @@ export default async function NoticiaDetalle({ params }: Props) {
             <strong>Fotógrafo:</strong> {noticia.fotografo}
           </p>
         </header>
+
+        <SocialShareButtons title={noticia.titulo} slug={params.slug} />
 
         {noticia.imagen_url && (
           <div className="relative mb-8 w-full aspect-video overflow-hidden rounded-lg shadow-md">
